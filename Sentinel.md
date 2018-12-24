@@ -1,3 +1,16 @@
+### Running Sentinel
+If you are using the redis-sentinel executable (or if you have a symbolic link with that name to the redis-server executable) you can run Sentinel with the following command line:
+
+```
+$ redis-sentinel /path/to/sentinel.conf
+```
+
+Otherwise you can use directly the redis-server executable starting it in Sentinel mode:
+
+```
+$ redis-server /path/to/sentinel.conf --sentinel
+```
+
 This is the full list of Sentinel capabilities at a macroscopical level (i.e. the big picture):
 
 * **Monitoring**. Sentinel constantly checks if your master and slave instances are working as expected.
