@@ -1,3 +1,37 @@
+### Configuring Sentinel
+The Redis source distribution contains a file called `sentinel.conf` that is a self-documented example configuration file you can use to configure Sentinel, however a typical minimal configuration file looks like the following:
+
+You **only need to specify the masters to monitor**, giving to each separated master (that may have any number of slaves) a different name. There is **no need to specify slaves**, which are **auto-discovered**. Sentinel will update the configuration automatically with additional information about slaves (in order to retain the information in case of restart). The configuration is also rewritten every time a slave is promoted to master during a failover and every time a **new Sentinel is discovered**.
+
+```
+sentinel monitor mymaster 127.0.0.1 6379 2
+sentinel down-after-milliseconds mymaster 60000
+sentinel failover-timeout mymaster 180000
+sentinel parallel-syncs mymaster 1
+
+sentinel monitor resque 192.168.1.3 6380 4
+sentinel down-after-milliseconds resque 10000
+sentinel failover-timeout resque 180000
+sentinel parallel-syncs resque 5
+```
+
+The example configuration above, **basically monitor two sets of Redis instances**, each composed of a master and an undefined number of slaves. One set of instances is called `mymaster`, and the other `resque`.
+
+The meaning of the arguments of sentinel monitor statements is the following:
+
+```
+sentinel monitor <master-group-name> <ip> <port> <quorum>
+```
+
+### Fundamental things to know about Sentinel before deploying
+1. You need **at least three Sentinel instances** for a robust deployment.
+1. The three Sentinel instances should be placed into computers or virtual machines **that are believed to fail in an independent way**. So for example different physical servers or Virtual Machines executed on **different availability zones**.
+1. Sentinel + Redis distributed system does not guarantee that acknowledged writes are retained during failures, since Redis uses asynchronous replication. However there are ways to deploy Sentinel that make the window to lose writes limited to certain moments, while there are other less secure ways to deploy it.
+1. You **need Sentinel support in your clients**. Popular client libraries have Sentinel support, but not all.
+1. There is no HA setup which is safe if you don't test from time to time in development environments, or even better if you can, in production environments, if they work. You may have a misconfiguration that will become apparent only when it's too late (at 3am when your master stops working).
+1. Sentinel, Docker, or other forms of **Network Address Translation or Port Mapping** should be mixed with care: Docker performs **port remapping**, **breaking Sentinel auto discovery of other Sentinel processes** and the list of slaves for a master. Check the section about **Sentinel and Docker** later in this document for more information.
+
+
 ### Running Sentinel
 If you are using the redis-sentinel executable (or if you have a symbolic link with that name to the redis-server executable) you can run Sentinel with the following command line:
 
@@ -10,6 +44,12 @@ Otherwise you can use directly the redis-server executable starting it in Sentin
 ```
 $ redis-server /path/to/sentinel.conf --sentinel
 ```
+
+Both ways work the same.
+
+However **it is mandatory to use a configuration file when running Sentinel**, as this file will be used by the system in order to save the current state that **will be reloaded in case of restarts**. Sentinel will simply **refuse to start if no configuration file is given** or if the configuration file path is not writable.
+
+Sentinels by **default** run listening for connections to **TCP port 26379**, so for Sentinels to work, **port 26379 of your servers must be open to receive connections** from the IP addresses of the other Sentinel instances. Otherwise Sentinels **can't talk and can't agree** about what to do, so failover will never be performed.
 
 This is the full list of Sentinel capabilities at a macroscopical level (i.e. the big picture):
 
