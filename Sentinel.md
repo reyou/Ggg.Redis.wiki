@@ -1,3 +1,25 @@
+
+All the configuration parameters can be modified at runtime using the `SENTINEL SET` command.
+
+***
+
+1. **down-after-milliseconds** is the time in milliseconds an instance should not be reachable (either does not reply to our PINGs or it is replying with an error) for a Sentinel starting to think it is down.
+1. **parallel-syncs** sets the **number of slaves that can be reconfigured to use the new master after a failover at the same time**. The lower the number, the **more time it will take for the failover process to complete**, however if the slaves are configured to serve old data, you may not want all the slaves to re-synchronize with the master at the same time. While the replication process is mostly non blocking for a slave, there is a moment when it stops to load the bulk data from the master. **You may want to make sure only one slave at a time is not reachable by setting this option to the value of 1**.
+
+***
+
+The **quorum** is the number of Sentinels that **need to agree about** the fact the master is not reachable, in order for **really mark the slave as failing**, and eventually start a fail over procedure if possible.
+
+**Quorum**: the minimum number of members required for a group to officially conduct business and to cast binding votes, often but not necessarily a majority or supermajority
+
+So for example if you have **5 Sentinel processes**, and the quorum for a given master set to the value of 2, this is what happens:
+
+* If two Sentinels agree at the same time about the master being unreachable, one of the two will try to start a failover.
+* If there are at **least a total of three Sentinels reachable**, the failover will be authorized and will actually start.
+
+In practical terms this means **during failures Sentinel never starts a failover if the majority of Sentinel processes are unable to talk** (aka no failover in the minority partition).
+
+***
 ### Configuring Sentinel
 The Redis source distribution contains a file called `sentinel.conf` that is a self-documented example configuration file you can use to configure Sentinel, however a typical minimal configuration file looks like the following:
 
