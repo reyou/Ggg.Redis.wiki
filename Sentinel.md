@@ -1,3 +1,13 @@
+in case you want to run a set of Sentinel instances using Docker with forwarded ports (or any other NAT setup where ports are remapped), you can use the following two Sentinel configuration directives in order to force Sentinel to announce a specific set of IP and port:
+
+```
+sentinel announce-ip <ip>
+sentinel announce-port <port>
+```
+
+Note that Docker has the ability to run in **host networking mode** (check the --net=host option for more information). This should create no issues since ports are not remapped in this setup.
+
+***
 
 All the configuration parameters can be modified at runtime using the `SENTINEL SET` command.
 
