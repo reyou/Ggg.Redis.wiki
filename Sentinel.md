@@ -1,3 +1,6 @@
+### Sentinel API
+By default Sentinel runs using TCP port **26379** (note that **6379** is the normal Redis port). Sentinels accept commands using the **Redis protocol**, so you can use `redis-cli` or any other unmodified Redis client in order to talk with Sentinel.
+
 ### Testing the failover
 At this point our toy Sentinel deployment is ready to be tested. We can just kill our master and check if the configuration changes. To do so we can just do:
 
