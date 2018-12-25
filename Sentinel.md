@@ -1,3 +1,15 @@
+### Removing a Sentinel
+Removing a Sentinel is a bit more complex: **Sentinels never forget already seen Sentinels, even if they are not reachable for a long time**, since we don't want to **dynamically change the majority** needed to authorize a failover and the creation of a new configuration number. So in order to remove a Sentinel the following steps should be performed in absence of network partitions:
+
+1. **Stop the Sentinel process** of the Sentinel you want to remove.
+1. Send a `SENTINEL RESET *` command to all the other Sentinel instances (instead of * you can use the exact master name if you want to reset just a single master). One after the other, **waiting at least 30 seconds** between instances.
+1. Check that **all the Sentinels agree about the number of Sentinels currently active**, by inspecting the output of `SENTINEL MASTER` **mastername** of every Sentinel.
+
+### Adding or removing Sentinels
+Adding a new Sentinel to your deployment is a **simple process** because of the **auto-discover mechanism** implemented by Sentinel. All you need to do is to start the new Sentinel configured to monitor the currently active master. **Within 10 seconds** the Sentinel will acquire the **list of other Sentinels** and the **set of slaves attached to the master**.
+
+***
+
 The following is an example of SENTINEL SET command in order to modify the down-after-milliseconds configuration of a master called objects-cache:
 
 ```
