@@ -1,3 +1,10 @@
+### Testing the failover
+At this point our toy Sentinel deployment is ready to be tested. We can just kill our master and check if the configuration changes. To do so we can just do:
+
+```
+$ redis-cli -p 6379 DEBUG sleep 30
+```
+
 in case you want to run a set of Sentinel instances using Docker with forwarded ports (or any other NAT setup where ports are remapped), you can use the following two Sentinel configuration directives in order to force Sentinel to announce a specific set of IP and port:
 
 ```
