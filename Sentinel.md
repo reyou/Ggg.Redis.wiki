@@ -1,3 +1,24 @@
+The following is an example of SENTINEL SET command in order to modify the down-after-milliseconds configuration of a master called objects-cache:
+
+```
+$ SENTINEL SET objects-cache-master down-after-milliseconds 1000
+```
+
+`SENTINEL SET` can be used to **set all the configuration parameters that are settable in the startup** configuration file. Moreover it is possible to change just the master quorum configuration without removing and re-adding the master with `SENTINEL REMOVE` followed by `SENTINEL MONITOR`, but simply using:
+
+```
+$ SENTINEL SET objects-cache-master quorum 5
+```
+
+### Reconfiguring Sentinel at Runtime
+Note that **if you have multiple sentinels** you **should apply the changes to all to your instances for Redis Sentinel to work properly**. This means that **changing the configuration of a single Sentinel does not automatically propagates** the changes to the other Sentinels in the network.
+
+The following is a list of SENTINEL sub commands used in order to update the configuration of a Sentinel instance.
+
+* **SENTINEL MONITOR <name> <ip> <port> <quorum>** This command tells the Sentinel to start monitoring a new master with the specified name, ip, port, and quorum. It is **identical** to the `sentinel monitor` configuration directive in `sentinel.conf` configuration file, with the difference that you can't use an hostname in as ip, but **you need to provide an IPv4 or IPv6 address**.
+* **SENTINEL REMOVE <name>** is used in order to remove the specified master: the master will no longer be monitored, and will totally be removed from the internal state of the Sentinel, so it will **no longer listed by SENTINEL masters** and so forth.
+* **SENTINEL SET <name> <option> <value>** The SET command is **very similar** to the `CONFIG SET` command of Redis, and is used in order to change configuration parameters of a specific master. Multiple option / value pairs can be specified (or none at all). All the configuration parameters that can be configured via `sentinel.conf` are also configurable using the SET command.
+
 ### Sentinel commands
 The following is a list of accepted commands, not covering commands used in order to modify the Sentinel configuration, which are covered later.
 
