@@ -1,3 +1,6 @@
+### Removing the old master or unreachable slaves
+In order to do this, you need to send a `SENTINEL RESET mastername` command to **all the Sentinels**: they'll refresh the list of slaves within the **next 10 seconds**, only adding the ones listed as correctly replicating from the current master INFO output.
+
 ### Removing a Sentinel
 Removing a Sentinel is a bit more complex: **Sentinels never forget already seen Sentinels, even if they are not reachable for a long time**, since we don't want to **dynamically change the majority** needed to authorize a failover and the creation of a new configuration number. So in order to remove a Sentinel the following steps should be performed in absence of network partitions:
 
