@@ -1,3 +1,5 @@
+### 
+
 ### Removing the old master or unreachable slaves
 In order to do this, you need to send a `SENTINEL RESET mastername` command to **all the Sentinels**: they'll refresh the list of slaves within the **next 10 seconds**, only adding the ones listed as correctly replicating from the current master INFO output.
 
