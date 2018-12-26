@@ -1,3 +1,7 @@
+The Kubernetes project includes a **Helm chart for Redis** that bootstraps a single-instance deployment with persistence and a network policy. However, a **single containerized Redis instance is a single point of failure**, as well as a **scalability barrier**.
+
+Redis is an open source, in-memory data structure store that is designed to be fast and simple. Built for real-time performance, **most requests to Redis complete in less than a millisecond**, allowing a single server to **handle millions of concurrent requests** per second.
+
 ### Promoting a Redis Slave Automatically
 * Title:	How To Configure Redis Replication on Ubuntu 16.04 | DigitalOcean
   * Url:	https://www.digitalocean.com/community/tutorials/how-to-configure-redis-replication-on-ubuntu-16-04
