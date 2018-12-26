@@ -1,3 +1,10 @@
+The following is a simple network where there are 3 nodes, each running a Redis instance, and a Sentinel instance:
+In this system the original state was that **Redis 3 was the master**, while _Redis 1 and 2 were slaves_. A partition occurred isolating the old master. Sentinels 1 and 2 started a failover promoting Sentinel 1 as the new master.
+
+The Sentinel properties guarantee that **Sentinel 1 and 2 now have the new configuration for the master**. However **Sentinel 3 has still the old configuration** since it lives in a different partition.
+
+![](https://i.imgur.com/MOMbRKa.png)
+
 ### Pub/Sub Messages
 * Title:	Redis Sentinel Documentation – Redis
   * Url:	https://redis.io/topics/sentinel
