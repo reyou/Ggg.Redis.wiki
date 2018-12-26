@@ -1,3 +1,13 @@
+### Redis and Sentinel config options
+
+#### redis.conf
+http://download.redis.io/redis-stable/redis.conf
+
+#### sentinel.conf
+http://download.redis.io/redis-stable/sentinel.conf
+
+***
+
 The following is a simple network where there are 3 nodes, each running a Redis instance, and a Sentinel instance:
 In this system the original state was that **Redis 3 was the master**, while _Redis 1 and 2 were slaves_. A partition occurred isolating the old master. Sentinels 1 and 2 started a failover promoting Sentinel 1 as the new master.
 
