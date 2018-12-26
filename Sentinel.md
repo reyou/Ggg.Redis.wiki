@@ -1,4 +1,13 @@
-### 
+### Pub/Sub Messages
+* Title:	Redis Sentinel Documentation – Redis
+  * Url:	https://redis.io/topics/sentinel
+
+To get all the messages simply subscribe using PSUBSCRIBE *.
+Note: where instance details is specified it means that the following arguments are provided to identify the target instance:
+
+```
+<instance-type> <name> <ip> <port> @ <master-name> <master-ip> <master-port>
+```
 
 ### Removing the old master or unreachable slaves
 In order to do this, you need to send a `SENTINEL RESET mastername` command to **all the Sentinels**: they'll refresh the list of slaves within the **next 10 seconds**, only adding the ones listed as correctly replicating from the current master INFO output.
