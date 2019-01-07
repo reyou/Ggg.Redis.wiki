@@ -4,6 +4,12 @@
 > **AOF** stands for **Append Only File**. It's the change-log style persistent format.  
 > **RDB** is for **Redis Database File**. It's the **snapshot** style persistence format.
 
+**RDB is for Redis Database Backup file**.
+RDB file is a dump of all user data stored in an internal, compressed serialization format at a particular timestamp which is used for **point-in-time recovery** (recovery from a timestamp).
+
+**AOF stands for Append Only File**.
+AOF is actually a persistence technique in which an RDB file is **generated once and all the data is appended to it** as it comes.
+
 ***
 
 The Kubernetes project includes a **Helm chart for Redis** that bootstraps a single-instance deployment with persistence and a network policy. However, a **single containerized Redis instance is a single point of failure**, as well as a **scalability barrier**.
