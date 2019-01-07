@@ -10,6 +10,10 @@ RDB file is a dump of all user data stored in an internal, compressed serializat
 **AOF stands for Append Only File**.
 AOF is actually a persistence technique in which an RDB file is **generated once and all the data is appended to it** as it comes.
 
+If you care a lot about your data, but still can live with a **few minutes of data loss in case of disasters**, you can simply use RDB alone.
+
+
+
 ***
 
 The Kubernetes project includes a **Helm chart for Redis** that bootstraps a single-instance deployment with persistence and a network policy. However, a **single containerized Redis instance is a single point of failure**, as well as a **scalability barrier**.
