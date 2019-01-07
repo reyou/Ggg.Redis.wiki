@@ -1,3 +1,11 @@
+* Title:	persistence - What do the acronyms AOF and RDB stand for in Redis? - Stack Overflow
+  * Url:	https://stackoverflow.com/questions/45040666/what-do-the-acronyms-aof-and-rdb-stand-for-in-redis
+
+> **AOF** stands for **Append Only File**. It's the change-log style persistent format.  
+> **RDB** is for **Redis Database File**. It's the **snapshot** style persistence format.
+
+***
+
 The Kubernetes project includes a **Helm chart for Redis** that bootstraps a single-instance deployment with persistence and a network policy. However, a **single containerized Redis instance is a single point of failure**, as well as a **scalability barrier**.
 
 Redis is an open source, in-memory data structure store that is designed to be fast and simple. Built for real-time performance, **most requests to Redis complete in less than a millisecond**, allowing a single server to **handle millions of concurrent requests** per second.
