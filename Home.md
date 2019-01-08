@@ -8,6 +8,17 @@
 
 If you think at **LRU**, an item that was **recently accessed but is actually almost never requested**, will not get expired, so the risk is to evict a key that has an higher chance to be requested in the future. LFU does not have this problem, and in general should adapt better to different access patterns.
 
+For example we have single slot for cache, and there are two pages for caching candidate, `/users` and `/cars`, and following applies
+
+```
+/users: last accessed 10 minutes ago, 20 total access
+/cars: last accessed 10 seconds ago, 2 total access
+```
+
+which one would you prefer? 
+If you use LRU (Least Recently Used), it will cache `/cars`,   
+if you use LFU (Least Frequently Used) it will cache `/users`.
+
 ***
 
 * Title:	persistence - What do the acronyms AOF and RDB stand for in Redis? - Stack Overflow
