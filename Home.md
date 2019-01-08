@@ -4,6 +4,10 @@
 **LRU** means Least Recently Used  
 **LFU** means Least Frequently Used  
 
+**LFU** Redis will try to track the **frequency of access of items**, so that the ones used rarely are evicted while the one used often have an higher chance of remaining in memory.
+
+If you think at **LRU**, an item that was **recently accessed but is actually almost never requested**, will not get expired, so the risk is to evict a key that has an higher chance to be requested in the future. LFU does not have this problem, and in general should adapt better to different access patterns.
+
 ***
 
 * Title:	persistence - What do the acronyms AOF and RDB stand for in Redis? - Stack Overflow
