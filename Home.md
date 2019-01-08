@@ -1,3 +1,11 @@
+* Title:	Using Redis as an LRU cache – Redis
+  * Url:	https://redis.io/topics/lru-cache
+
+**LRU** means Least Recently Used  
+**LFU** means Least Frequently Used  
+
+***
+
 * Title:	persistence - What do the acronyms AOF and RDB stand for in Redis? - Stack Overflow
   * Url:	https://stackoverflow.com/questions/45040666/what-do-the-acronyms-aof-and-rdb-stand-for-in-redis
 
