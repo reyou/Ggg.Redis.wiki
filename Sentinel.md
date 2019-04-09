@@ -1,3 +1,6 @@
+* Title:	How to build a fault-tolerant redis cluster with sentinel | Sean McGary
+  * Url:	https://seanmcgary.com/posts/how-to-build-a-fault-tolerant-redis-cluster-with-sentinel/
+
 * Title:	Redis Sentinel — High Availability: Everything you need to know from DEV to PROD: Complete Guide
   * Url:	https://medium.com/@amila922/redis-sentinel-high-availability-everything-you-need-to-know-from-dev-to-prod-complete-guide-deb198e70ea6
 
