@@ -1,3 +1,6 @@
+* Title:	NGINX-Demos/redis-demo at master · nginxinc/NGINX-Demos
+  * Url:	https://github.com/nginxinc/NGINX-Demos/tree/master/redis-demo
+
 ### Redis and Sentinel config options
 
 #### redis.conf
